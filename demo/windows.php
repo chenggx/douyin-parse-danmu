@@ -2,12 +2,10 @@
 /**
  * Start file for windows
  */
-chdir(__DIR__);
 require_once __DIR__ . '/vendor/autoload.php';
 
 use Dotenv\Dotenv;
 use support\App;
-use Workerman\Worker;
 
 ini_set('display_errors', 'on');
 error_reporting(E_ALL);
@@ -28,17 +26,9 @@ if (isset($errorReporting)) {
 }
 
 $runtimeProcessPath = runtime_path() . DIRECTORY_SEPARATOR . '/windows';
-$paths = [
-    $runtimeProcessPath,
-    runtime_path('logs'),
-    runtime_path('views')
-];
-foreach ($paths as $path) {
-    if (!is_dir($path)) {
-        mkdir($path, 0777, true);
-    }
+if (!is_dir($runtimeProcessPath)) {
+    mkdir($runtimeProcessPath);
 }
-
 $processFiles = [];
 if (config('server.listen')) {
     $processFiles[] = __DIR__ . DIRECTORY_SEPARATOR . 'start.php';
@@ -79,14 +69,6 @@ error_reporting(E_ALL);
 
 if (is_callable('opcache_reset')) {
     opcache_reset();
-}
-
-if (!\$appConfigFile = config_path('app.php')) {
-    throw new RuntimeException('Config file not found: app.php');
-}
-\$appConfig = require \$appConfigFile;
-if (\$timezone = \$appConfig['default_timezone'] ?? '') {
-    date_default_timezone_set(\$timezone);
 }
 
 App::loadAllConfig(['route']);

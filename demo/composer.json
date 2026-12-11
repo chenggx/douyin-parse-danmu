@@ -28,22 +28,20 @@
   "repositories": [
     {
       "type": "path",
-      "url": "../",
-      "options": {
-        "symlink": false
-      }
+      "url": "../"
     }
   ],
   "require": {
     "php": ">=7.4",
-    "workerman/webman-framework": "^1.5.0",
+    "workerman/webman-framework": "1.5.*",
+    "workerman/workerman": "4.1.*",
     "monolog/monolog": "^2.0",
     "webman/console": "^1.2",
     "guzzlehttp/guzzle": "^7.8",
     "google/protobuf": "^3.24",
-    "chenggx/douyin-danmu": "*",
     "ext-zlib": "*",
-    "ext-json": "*"
+    "ext-json": "*",
+    "chenggx/douyin-danmu": "*"
   },
   "suggest": {
     "ext-event": "For better performance. "
@@ -58,6 +56,11 @@
     "files": [
       "./support/helpers.php"
     ]
+  },
+  "config": {
+    "platform": {
+      "php": "8.2.0"
+    }
   },
   "scripts": {
     "post-package-install": [
