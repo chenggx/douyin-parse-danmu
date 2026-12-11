@@ -1,0 +1,5 @@
+/demo export-ignore
+/tests export-ignore
+/docs export-ignore
+phpunit.xml export-ignore
+.dockerignore export-ignore

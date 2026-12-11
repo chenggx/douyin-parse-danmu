@@ -1,0 +1,57 @@
+#!/usr/bin/env php
+<?php
+
+$autoload = $_composer_autoload_path
+    ?? (is_file(dirname(__DIR__) . '/vendor/autoload.php')
+        ? dirname(__DIR__) . '/vendor/autoload.php'
+        : dirname(__DIR__, 3) . '/autoload.php');
+require $autoload;
+
+use Chenggx\DouyinDanmu\Core\Config;
+use Chenggx\DouyinDanmu\Core\Runner;
+use Workerman\Worker;
+
+$configFile = null;
+foreach ($argv as $arg) {
+    if (strpos($arg, '--config=') === 0) {
+        $configFile = substr($arg, strlen('--config='));
+        break;
+    }
+}
+
+if ($configFile !== null) {
+    if (!is_file($configFile)) {
+        fwrite(STDERR, "配置文件不存在: {$configFile}\n");
+        exit(1);
+    }
+    $config = require $configFile;
+} else {
+    $configFile = getcwd() . '/config/douyin-danmu.php';
+    $config = is_file($configFile) ? require $configFile : [];
+}
+
+if (!is_array($config)) {
+    fwrite(STDERR, "配置文件必须返回数组: {$configFile}\n");
+    exit(1);
+}
+
+try {
+    $config = Config::normalize($config);
+} catch (\InvalidArgumentException $e) {
+    fwrite(STDERR, $e->getMessage() . "\n");
+    exit(1);
+}
+
+$runtimeDir = getcwd() . '/runtime/douyin-danmu';
+if (!is_dir($runtimeDir) && !mkdir($runtimeDir, 0777, true) && !is_dir($runtimeDir)) {
+    fwrite(STDERR, "无法创建运行目录: {$runtimeDir}\n");
+    exit(1);
+}
+
+$config['pid_file'] = $config['pid_file'] ?: $runtimeDir . '/douyin-danmu.pid';
+$config['log_file'] = $config['log_file'] ?: $runtimeDir . '/douyin-danmu.log';
+$config['stdout_file'] = $config['stdout_file'] ?: $runtimeDir . '/douyin-danmu.out';
+$config['status_file'] = $config['status_file'] ?: $runtimeDir . '/douyin-danmu.status';
+
+Runner::create($config);
+Worker::runAll();

@@ -2,6 +2,9 @@ syntax = "proto3";
 
 package douyin;
 
+option php_namespace = "Chenggx\\DouyinDanmu\\Proto";
+option php_metadata_namespace = "Chenggx\\DouyinDanmu\\Metadata";
+
 
 message Response {
   repeated Message messagesList = 1;

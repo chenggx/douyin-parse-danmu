@@ -1,0 +1,61 @@
+{
+  "name": "chenggx/douyin-danmu",
+  "description": "Douyin live danmaku WebSocket service for webman, Laravel, ThinkPHP and plain PHP.",
+  "type": "library",
+  "license": "MIT",
+  "keywords": [
+    "douyin",
+    "danmaku",
+    "webman",
+    "laravel",
+    "thinkphp",
+    "websocket"
+  ],
+  "require": {
+    "php": ">=7.4",
+    "workerman/workerman": "^4.1 || ^5.0",
+    "guzzlehttp/guzzle": "^7.0 || ^8.0",
+    "google/protobuf": "^3.21 || ^4.0 || ^5.0",
+    "ext-json": "*",
+    "ext-zlib": "*"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^9.6 || ^10.5"
+  },
+  "suggest": {
+    "workerman/webman-framework": "webman 1.5+ / 2.x 深度集成",
+    "illuminate/support": "Laravel 8+ 深度集成",
+    "topthink/framework": "ThinkPHP 6+ / 8.x 深度集成"
+  },
+  "autoload": {
+    "psr-4": {
+      "Chenggx\\DouyinDanmu\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Chenggx\\DouyinDanmu\\Tests\\": "tests/"
+    }
+  },
+  "bin": [
+    "bin/douyin-danmu"
+  ],
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Chenggx\\DouyinDanmu\\Laravel\\DouyinDanmuServiceProvider"
+      ]
+    },
+    "think": {
+      "services": [
+        "Chenggx\\DouyinDanmu\\ThinkPHP\\DouyinDanmuService"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "phpunit"
+  },
+  "config": {
+    "sort-packages": true
+  }
+}
