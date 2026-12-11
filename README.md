@@ -141,16 +141,20 @@ Windows 下 Workerman 不支持守护进程和 `stop/status`，请前台运行 `
 
 随后服务端会持续推送 JSON 消息。当前解析的消息类型：
 
-- `WebcastChatMessage`（弹幕）
-- `WebcastMemberMessage`（进场）
-- `WebcastGiftMessage`（礼物）
-- `WebcastLikeMessage`（点赞）
-- `WebcastSocialMessage`（关注）
-- `WebcastRoomUserSeqMessage`（在线人数）
-- `WebcastUpdateFanTicketMessage`
-- `WebcastCommonTextMessage`
-- `WebcastProductChangeMessage`
-- `WebcastMatchAgainstScoreMessage`
+| 消息类型 | 说明 |
+|---|---|
+| `WebcastChatMessage` | 弹幕 |
+| `WebcastMemberMessage` | 进场 |
+| `WebcastGiftMessage` | 礼物 |
+| `WebcastLikeMessage` | 点赞 |
+| `WebcastSocialMessage` | 关注 |
+| `WebcastRoomUserSeqMessage` | 在线人数 |
+| `WebcastUpdateFanTicketMessage` | 粉丝团票数更新，关键字段 `roomFanTicketCountText`、`roomFanTicketCount` |
+| `WebcastCommonTextMessage` | 通用文本消息，常用于系统或场景提示，关键字段 `user`、`scene` |
+| `WebcastProductChangeMessage` | 电商直播间商品变更，关键字段 `updateToast`、`updateProductInfoList`、`updateCategoryInfoList` |
+| `WebcastMatchAgainstScoreMessage` | 连麦 PK / 对战比分更新，关键字段 `against`、`matchStatus` |
+
+字段定义见 [`dy.proto`](dy.proto) 中对应的 message。
 
 出错时返回：
 
