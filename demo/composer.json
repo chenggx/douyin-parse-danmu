@@ -23,13 +23,25 @@
     "wiki": "https://workerman.net/doc/webman",
     "source": "https://github.com/walkor/webman"
   },
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "repositories": [
+    {
+      "type": "path",
+      "url": "../",
+      "options": {
+        "symlink": false
+      }
+    }
+  ],
   "require": {
-    "php": ">=7.2",
+    "php": ">=7.4",
     "workerman/webman-framework": "^1.5.0",
     "monolog/monolog": "^2.0",
     "webman/console": "^1.2",
     "guzzlehttp/guzzle": "^7.8",
     "google/protobuf": "^3.24",
+    "chenggx/douyin-danmu": "*",
     "ext-zlib": "*",
     "ext-json": "*"
   },

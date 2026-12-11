@@ -1,5 +1,5 @@
-# 使用 PHP 7.2 CLI 官方镜像
-FROM php:7.2-cli
+# 使用 PHP 8.2 CLI 官方镜像
+FROM php:8.2-cli
 
 # 设置工作目录
 WORKDIR /var/www

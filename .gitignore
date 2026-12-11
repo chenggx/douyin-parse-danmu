@@ -1,7 +1,14 @@
 /.idea
 /.vscode
 /vendor
+/demo/vendor
+/runtime
+/demo/runtime
+/node_modules
+/demo/config/plugin/
 *.log
 .env
 /tests/tmp
 /tests/.phpunit.result.cache
+/.phpunit.result.cache
+/composer.lock
