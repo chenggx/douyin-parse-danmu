@@ -1232,3 +1232,23 @@ v2.0 不做：
 1. 计划 10.3 的“PHP 8.1 + Workerman 5.2 + protobuf 5.37”组合不可实现：protobuf 5.x 要求 PHP >=8.2。已用 PHP 8.2 覆盖 protobuf 5.37，PHP 8.1 覆盖 protobuf 4.33。
 2. 本机 PHP 8.4 是 32 位，仅用于语法/单元测试；CI 使用 64 位多版本矩阵。
 3. `framework-smoke.yml` 是本机无法执行的 GitHub Actions 配置，需要在推送后手动触发确认。
+
+### Phase 6（发布）
+
+发布文档：
+
+- 新增根 `README.md`、`CHANGELOG.md`；`LICENSE` 追加 chenggx 版权行。
+- `bin/webmssdk.js` 增加来源、版权和授权风险说明。
+- `demo/README.md` 改为 webman 示例说明；`demo/Dockerfile` 标注为 v1 旧配置、不再维护。
+- 重写根 `CLAUDE.md`；`docs/` 纳入版本库。
+- 提交：`ef8c646 docs: prepare v2.0.0 release documentation`。
+
+安全收窄（用户确认）：
+
+- 首次 PR CI 发现 `google/protobuf` 3.x 全系列受 CVE-2026-6409（高危 DoS）影响，
+  修复版 4.33.6 要求 PHP >= 8.1。经用户确认，v2.0.0 收紧为：
+  - `php: >=8.1`
+  - `google/protobuf: ^4.33.6 || ^5.0`
+  - PHPUnit 只保留 `^10.5`
+- 同步更新 CI 矩阵（PHP 8.1–8.4）、README、CHANGELOG、`demo/composer.json`、`CLAUDE.md`。
+- 这意味着计划中 PHP 7.4/8.0 的支持目标被安全原因放弃。

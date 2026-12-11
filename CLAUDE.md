@@ -115,8 +115,8 @@ protoc --php_out=build dy.proto
 ## 测试与 CI
 
 - `tests/Unit`：配置归一化、消息解析。
-- `.github/workflows/ci.yml`：composer validate、语法检查、PHP 7.4–8.4 + Workerman 4.1/5
-  + Guzzle 7/8 + protobuf 3/4/5 矩阵、Node 18–24 签名服务。
+- `.github/workflows/ci.yml`：composer validate、语法检查、PHP 8.1–8.4 + Workerman 4.1/5
+  + Guzzle 7/8 + protobuf 4/5 矩阵、Node 18–24 签名服务。
 - `.github/workflows/framework-smoke.yml`：手动触发或 `v*` tag，
   验证 Laravel 8/10/11/12/13、ThinkPHP 6.1/8.1、webman 1.5/2.x。
 - `.github/workflows/main.yml`：原抓取测试，手动触发，保留。

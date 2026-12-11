@@ -17,8 +17,8 @@
 - 统一的 `{"type":"error","message":"..."}` 错误返回；签名服务不可用、URL 非法、抓取失败时服务不退出。
 - 客户端断开时关闭上游连接；同一客户端重复发送 URL 时先关闭旧连接。
 - 单元测试与 GitHub Actions：
-  - PHPUnit 矩阵（PHP 7.4–8.4）
-  - Workerman 4.1 / 5.x、Guzzle 7/8、protobuf 3/4/5 组合
+  - PHPUnit 矩阵（PHP 8.1–8.4）
+  - Workerman 4.1 / 5.x、Guzzle 7/8、protobuf 4/5 组合
   - Node 18/20/22/24 签名服务测试
   - Laravel / ThinkPHP / webman 手动 smoke test
 
@@ -35,7 +35,10 @@
 - 旧的 `php webman test:test start` 入口已移除，改用新的四种入口之一。
 - 旧的 `Douyin\`、`GPBMetadata\` 命名空间不再自动加载，统一为 `Chenggx\DouyinDanmu\Proto` / `Chenggx\DouyinDanmu\Metadata`。
 - `websdk/` 目录及 `npm install` 流程已移除。
-- 最低 PHP 版本提升到 7.4。
+- 最低 PHP 版本提升到 8.1。
+- protobuf 约束改为 `^4.33.6 || ^5.0`，不再支持 protobuf 3.x：3.x 全系列受
+  [CVE-2026-6409](https://github.com/advisories/GHSA-p2gh-cfq4-4wjc)（高危 DoS）影响，
+  修复版本要求 PHP >= 8.1。
 
 ### 已知限制
 

@@ -8,12 +8,13 @@
 
 ## 运行要求
 
-- PHP >= 7.4（推荐 8.1+）
+- PHP >= 8.1（推荐 8.2+）
 - Composer 2
 - Node.js >= 18（仅签名服务需要）
 - PHP 扩展：`zlib`、`json`
 
 `workerman/workerman`、`guzzlehttp/guzzle`、`google/protobuf` 由 Composer 自动安装。
+protobuf 要求 `>= 4.33.6`，以避开 [CVE-2026-6409](https://github.com/advisories/GHSA-p2gh-cfq4-4wjc) 的 DoS 问题。
 
 ## 安装
 
@@ -196,7 +197,7 @@ node bin/signature-server.js
 
 `demo/` 是一个可直接运行的 webman 示例项目，详细说明见 [demo/README.md](demo/README.md)。
 
-CI 覆盖 PHP 7.4–8.4、Workerman 4.1/5.x、Guzzle 7/8、protobuf 3/4/5 和 Node 18–24；
+CI 覆盖 PHP 8.1–8.4、Workerman 4.1/5.x、Guzzle 7/8、protobuf 4/5 和 Node 18–24；
 框架 smoke test 为手动触发，见 `.github/workflows/`。
 
 ## 许可证

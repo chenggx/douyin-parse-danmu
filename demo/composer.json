@@ -32,13 +32,13 @@
     }
   ],
   "require": {
-    "php": ">=7.4",
+    "php": ">=8.1",
     "workerman/webman-framework": "1.5.*",
     "workerman/workerman": "4.1.*",
     "monolog/monolog": "^2.0",
     "webman/console": "^1.2",
     "guzzlehttp/guzzle": "^7.8",
-    "google/protobuf": "^3.24",
+    "google/protobuf": "^4.33.6 || ^5.0",
     "ext-zlib": "*",
     "ext-json": "*",
     "chenggx/douyin-danmu": "*"

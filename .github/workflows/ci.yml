@@ -40,17 +40,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - php: '7.4'
+          - php: '8.1'
             workerman: '^4.1'
-            protobuf: '^3.21'
-            guzzle: '^7.0'
-          - php: '8.0'
-            workerman: '^4.1'
-            protobuf: '^3.21'
+            protobuf: '^4.33.6'
             guzzle: '^7.0'
           - php: '8.1'
             workerman: '^5.0'
-            protobuf: '^4.0'
+            protobuf: '^4.33.6'
             guzzle: '^8.0'
           - php: '8.2'
             workerman: '^5.0'
@@ -66,7 +62,7 @@ jobs:
             guzzle: '^8.0'
           - php: '8.4'
             workerman: '^4.1'
-            protobuf: '^4.0'
+            protobuf: '^4.33.6'
             guzzle: '^7.0'
     steps:
       - uses: actions/checkout@v4
