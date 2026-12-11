@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 'use strict';
 
+process.noDeprecation = true;
+
 global.window = new Proxy({}, {
     get: (t, p) => (p in t ? t[p] : (typeof p === 'symbol' ? undefined : '')),
     set: (t, p, v) => { t[p] = v; return true; }
