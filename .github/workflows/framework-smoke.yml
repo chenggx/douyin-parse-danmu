@@ -14,7 +14,7 @@ jobs:
       matrix:
         include:
           - laravel: '^8.0'
-            php: '7.4'
+            php: '8.1'
           - laravel: '^10.0'
             php: '8.1'
           - laravel: '^11.0'
@@ -32,6 +32,9 @@ jobs:
           tools: composer:v2
           extensions: zlib, json
           coverage: none
+
+      - name: Allow legacy framework versions for compatibility testing
+        run: composer config --global policy.advisories.block false
 
       - name: Create Laravel project
         run: >
@@ -69,9 +72,9 @@ jobs:
       matrix:
         include:
           - thinkphp: '6.1.*'
-            php: '8.0'
-          - thinkphp: '8.1.*'
             php: '8.1'
+          - thinkphp: '8.1.*'
+            php: '8.2'
     steps:
       - uses: actions/checkout@v4
 
@@ -81,6 +84,9 @@ jobs:
           tools: composer:v2
           extensions: zlib, json
           coverage: none
+
+      - name: Allow legacy framework versions for compatibility testing
+        run: composer config --global policy.advisories.block false
 
       - name: Create ThinkPHP project
         run: >
@@ -128,6 +134,9 @@ jobs:
           tools: composer:v2
           extensions: zlib, json
           coverage: none
+
+      - name: Allow legacy framework versions for compatibility testing
+        run: composer config --global policy.advisories.block false
 
       - name: Create webman project
         run: >
