@@ -1,61 +1,61 @@
 {
-  "name": "workerman/webman",
-  "type": "project",
-  "keywords": [
-    "high performance",
-    "http service"
-  ],
-  "homepage": "https://www.workerman.net",
+  "name": "chenggx/douyin-danmu",
+  "description": "Douyin live danmaku WebSocket service for webman, Laravel, ThinkPHP and plain PHP.",
+  "type": "library",
   "license": "MIT",
-  "description": "High performance HTTP Service Framework.",
-  "authors": [
-    {
-      "name": "walkor",
-      "email": "walkor@workerman.net",
-      "homepage": "https://www.workerman.net",
-      "role": "Developer"
-    }
+  "keywords": [
+    "douyin",
+    "danmaku",
+    "webman",
+    "laravel",
+    "thinkphp",
+    "websocket"
   ],
-  "support": {
-    "email": "walkor@workerman.net",
-    "issues": "https://github.com/walkor/webman/issues",
-    "forum": "https://wenda.workerman.net/",
-    "wiki": "https://workerman.net/doc/webman",
-    "source": "https://github.com/walkor/webman"
-  },
   "require": {
-    "php": ">=7.2",
-    "workerman/webman-framework": "^1.5.0",
-    "monolog/monolog": "^2.0",
-    "webman/console": "^1.2",
-    "guzzlehttp/guzzle": "^7.8",
-    "google/protobuf": "^3.24",
-    "ext-zlib": "*",
-    "ext-json": "*"
+    "php": ">=8.1",
+    "workerman/workerman": "^4.1 || ^5.0",
+    "guzzlehttp/guzzle": "^7.0 || ^8.0",
+    "google/protobuf": "^4.33.6 || ^5.0",
+    "ext-json": "*",
+    "ext-zlib": "*"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^10.5"
   },
   "suggest": {
-    "ext-event": "For better performance. "
+    "workerman/webman-framework": "webman 1.5+ / 2.x 深度集成",
+    "illuminate/support": "Laravel 8+ 深度集成",
+    "topthink/framework": "ThinkPHP 6+ / 8.x 深度集成"
   },
   "autoload": {
     "psr-4": {
-      "": "./",
-      "app\\": "./app",
-      "App\\": "./app",
-      "app\\View\\Components\\": "./app/view/components"
+      "Chenggx\\DouyinDanmu\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Chenggx\\DouyinDanmu\\Tests\\": "tests/"
+    }
+  },
+  "bin": [
+    "bin/douyin-danmu"
+  ],
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Chenggx\\DouyinDanmu\\Laravel\\DouyinDanmuServiceProvider"
+      ]
     },
-    "files": [
-      "./support/helpers.php"
-    ]
+    "think": {
+      "services": [
+        "Chenggx\\DouyinDanmu\\ThinkPHP\\DouyinDanmuService"
+      ]
+    }
   },
   "scripts": {
-    "post-package-install": [
-      "support\\Plugin::install"
-    ],
-    "post-package-update": [
-      "support\\Plugin::install"
-    ],
-    "pre-package-uninstall": [
-      "support\\Plugin::uninstall"
-    ]
+    "test": "phpunit"
+  },
+  "config": {
+    "sort-packages": true
   }
 }

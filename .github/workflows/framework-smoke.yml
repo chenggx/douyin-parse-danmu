@@ -1,0 +1,157 @@
+name: Framework smoke tests
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  laravel:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - laravel: '^8.0'
+            php: '7.4'
+          - laravel: '^10.0'
+            php: '8.1'
+          - laravel: '^11.0'
+            php: '8.2'
+          - laravel: '^12.0'
+            php: '8.2'
+          - laravel: '^13.0'
+            php: '8.3'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:v2
+          extensions: zlib, json
+          coverage: none
+
+      - name: Create Laravel project
+        run: >
+          composer create-project laravel/laravel:${{ matrix.laravel }}
+          "$RUNNER_TEMP/app" --no-interaction --prefer-dist
+
+      - name: Install package from path repository
+        working-directory: ${{ runner.temp }}/app
+        run: |
+          composer config repositories.douyin path "$GITHUB_WORKSPACE"
+          composer config minimum-stability dev
+          composer config prefer-stable true
+          composer require chenggx/douyin-danmu:'*@dev' --no-interaction
+
+      - name: Verify command, config publish and lifecycle
+        working-directory: ${{ runner.temp }}/app
+        run: |
+          php artisan package:discover
+          php artisan list | grep -q 'douyin-danmu:serve'
+          php artisan vendor:publish --tag=douyin-danmu --no-interaction
+          test -f config/douyin-danmu.php
+          php artisan douyin-danmu:serve start -d
+          for i in $(seq 1 20); do
+            ss -ltn | grep -q ':4200 ' && break
+            sleep 0.5
+          done
+          ss -ltn | grep -q ':4200 '
+          php artisan douyin-danmu:serve status
+          php artisan douyin-danmu:serve stop
+
+  thinkphp:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - thinkphp: '6.1.*'
+            php: '8.0'
+          - thinkphp: '8.1.*'
+            php: '8.1'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:v2
+          extensions: zlib, json
+          coverage: none
+
+      - name: Create ThinkPHP project
+        run: >
+          composer create-project topthink/think:${{ matrix.thinkphp }}
+          "$RUNNER_TEMP/app" --no-interaction --prefer-dist
+
+      - name: Install package from path repository
+        working-directory: ${{ runner.temp }}/app
+        run: |
+          composer config repositories.douyin path "$GITHUB_WORKSPACE"
+          composer config minimum-stability dev
+          composer config prefer-stable true
+          composer require chenggx/douyin-danmu:'*@dev' --no-interaction
+
+      - name: Verify command, discovery and lifecycle
+        working-directory: ${{ runner.temp }}/app
+        run: |
+          php think service:discover
+          php think list | grep -q 'douyin-danmu:serve'
+          php think douyin-danmu:serve start -d
+          for i in $(seq 1 20); do
+            ss -ltn | grep -q ':4200 ' && break
+            sleep 0.5
+          done
+          ss -ltn | grep -q ':4200 '
+          php think douyin-danmu:serve status
+          php think douyin-danmu:serve stop
+
+  webman:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - webman: '1.5.*'
+            php: '8.1'
+          - webman: '2.*'
+            php: '8.2'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:v2
+          extensions: zlib, json
+          coverage: none
+
+      - name: Create webman project
+        run: >
+          composer create-project workerman/webman:${{ matrix.webman }}
+          "$RUNNER_TEMP/app" --no-interaction --prefer-dist
+
+      - name: Install package from path repository
+        working-directory: ${{ runner.temp }}/app
+        run: |
+          composer config repositories.douyin path "$GITHUB_WORKSPACE"
+          composer config minimum-stability dev
+          composer config prefer-stable true
+          composer require chenggx/douyin-danmu:'*@dev' --no-interaction
+
+      - name: Verify plugin install and lifecycle
+        working-directory: ${{ runner.temp }}/app
+        run: |
+          test -f config/plugin/chenggx/douyin-danmu/app.php
+          test -f config/plugin/chenggx/douyin-danmu/process.php
+          php start.php start -d
+          for i in $(seq 1 20); do
+            ss -ltn | grep -q ':4200 ' && break
+            sleep 0.5
+          done
+          ss -ltn | grep -q ':4200 '
+          php start.php status
+          php start.php stop
