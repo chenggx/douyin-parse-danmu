@@ -2,6 +2,14 @@
 
 所有重要变更记录在此文件。
 
+## 2.0.2 - 2026-12-11
+
+### 修复
+
+- 宿主项目的 `package.json` 含 `"type": "module"`（如 Laravel 13）时，
+  `bin/signature-server.js` 被当作 ESM 加载而报 `require is not defined`。
+  新增 `bin/package.json` 显式声明该目录为 CommonJS。
+
 ## 2.0.1 - 2026-12-11
 
 ### 修复
