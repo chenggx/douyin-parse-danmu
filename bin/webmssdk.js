@@ -2,6 +2,11 @@
 // Modified by @hua0512
 // Date: 2024-06-21
 // Below is a modification to make it work without the original environment
+//
+// NOTICE: This file originates from Douyin's webmssdk.es5.js.
+// Copyright belongs to ByteDance. It is included only for personal study and
+// research of the live danmaku protocol. Redistribution and use are at your
+// own risk and are not covered by this project's MIT license.
 
 var crawler;
 

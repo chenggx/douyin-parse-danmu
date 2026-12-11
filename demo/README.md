@@ -1,84 +1,88 @@
-# 抖音直播弹幕抓取
+# 抖音直播弹幕抓取 - webman 示例
 
-## 本项目仅作为个人学习项目。请勿用于非法用途。一切违法行为后果自负！
+本目录是 [chenggx/douyin-danmu](../README.md) 的 webman 示例项目，演示如何通过插件方式集成弹幕服务。
 
-参考大佬项目改写 <a href="https://github.com/Sjj1024/douyin-live" target="__blank">douyin-live</a>
+原项目改写自 [Sjj1024/douyin-live](https://github.com/Sjj1024/douyin-live)，
+基于 [webman](https://www.workerman.net) / Workerman。
 
-基于<a href="https://www.workerman.net" target="__blank">workerman</a>开发的超高性能PHP框架
+> 本项目仅作为个人学习项目，请勿用于非法用途。一切违法行为后果自负。
 
-## 使用方法 1
+## 环境要求
 
-1. 进入 websdk 目录，安装依赖 npm install
+- PHP >= 7.4（本示例固定使用 PHP 8.2 的 Composer 平台版本）
+- Node.js >= 18（签名服务）
+- Composer 2
 
-```bash
-cd websdk && npm install
-```
+`demo/composer.json` 通过 path repository 依赖仓库根目录的包，并固定：
 
-2. 启动node 服务
+- `workerman/webman-framework: 1.5.*`
+- `workerman/workerman: 4.1.*`
+- `config.platform.php: 8.2.0`
 
-```bash
-cd websdk && node server.js
-```
+这样可以在 Windows 上通过 `php windows.php` 拉起插件进程。
 
-3. 安装 php 依赖
-
-```bash
-composer install 
-```
-
-4. 启动 php 服务
+## 安装
 
 ```bash
-php webman test:test start
+cd demo
+composer install
 ```
 
-5. 项目启动后会启动 websocket 服务在 4200 端口，通过postman 模拟连接，发送如下消息后就能得到返回的消息
+安装完成后应存在：
 
+```text
+demo/config/plugin/chenggx/douyin-danmu/app.php
+demo/config/plugin/chenggx/douyin-danmu/process.php
 ```
-{
-    "url":"https://live.douyin.com/619592756125"
-}
-```
 
-## 使用方法-2 容器
+## 启动签名服务
 
-1. 构建镜像
+在仓库根目录执行：
 
 ```bash
-docker build -t dy-danmu .
+node bin/signature-server.js
 ```
 
-2. 启动容器
+## 启动弹幕服务
 
-直接启动服务
 ```bash
-docker run -d -p 4200:4200 dy-danmu
+# Windows（前台运行，Ctrl+C 结束）
+php windows.php
+
+# Linux
+php start.php start
+php start.php stop
 ```
 
-镜像已经上传 dockerHub  可以直接使用如下命令，拉取并运行
-```bash
-    docker run -d -p 4200:4200  chenggx/dy-danmu
+服务监听 `ws://127.0.0.1:4200`。
+
+## 客户端测试
+
+连接 `ws://127.0.0.1:4200`，发送：
+
+```json
+{"url":"https://live.douyin.com/619592756125"}
 ```
 
-使用代理的方式启动服务
-```bash
-docker run -e HTTP_PROXY=http://用户名:密码@代理地址:端口号 \
-           -e HTTPS_PROXY=http://用户名:密码@代理地址:端口号 \
-           -e NO_PROXY=localhost,127.0.0.1 \
-           -d \
-           -p 4200:4200 dy-danmu
-```
+请把房间号换成当前正在直播的房间。随后会持续收到弹幕 JSON。
 
-3. 访问
+## 配置
 
-可以直接在本机访问 ws:127.0.0.1:4200
+修改 `config/plugin/chenggx/douyin-danmu/app.php`，例如监听地址、签名服务地址、
+`allowed_hosts`、Cookie 等。完整配置说明见[根目录 README](../README.md#配置项)。
 
+## 旧代码
+
+`legacy/` 保留了改造前的 `ParseMsg.php`、`TestTest.php`、`SocketClient.php`、
+`Douyin/`、`GPBMetadata/` 和 `Kuaishou/`，仅作参考，不参与自动加载。
+
+## Docker
+
+`Dockerfile` 是 v1 的旧配置，依赖已移除的 `websdk/`，且构建上下文无法访问仓库根目录的包。
+v2.0 暂不维护 Docker 镜像。
+
+## 联系与赞助
 
 ![联系方式](wechat.jpg)
 
-
-# 本项目 CDN 加速及安全防护由 Tencent EdgeOne 赞助
-
-<a href="https://edgeone.ai/zh?from=github" target="__blank">官网链接</a>
-
-![Tencent EdgeOne](edgeOne.png)
+本项目 CDN 加速及安全防护由 Tencent EdgeOne 赞助。

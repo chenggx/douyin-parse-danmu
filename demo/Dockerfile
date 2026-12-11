@@ -1,3 +1,7 @@
+# Legacy v1 Dockerfile. Not maintained in v2.0: it still references the removed
+# websdk/ directory and the build context cannot reach the package at ../.
+# See demo/README.md.
+
 # 使用 PHP 8.2 CLI 官方镜像
 FROM php:8.2-cli
 
