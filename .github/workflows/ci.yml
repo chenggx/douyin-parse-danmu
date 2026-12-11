@@ -1,0 +1,126 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - 'feat/**'
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer:v2
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Validate composer.json
+        run: composer validate --strict
+
+      - name: Lint PHP files
+        run: |
+          find src bin tests -name '*.php' -print0 | xargs -0 -n1 php -l
+          php -l bin/douyin-danmu
+
+      - name: Check signature server syntax
+        run: node --check bin/signature-server.js
+
+  phpunit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - php: '7.4'
+            workerman: '^4.1'
+            protobuf: '^3.21'
+            guzzle: '^7.0'
+          - php: '8.0'
+            workerman: '^4.1'
+            protobuf: '^3.21'
+            guzzle: '^7.0'
+          - php: '8.1'
+            workerman: '^5.0'
+            protobuf: '^4.0'
+            guzzle: '^8.0'
+          - php: '8.2'
+            workerman: '^5.0'
+            protobuf: '^5.0'
+            guzzle: '^8.0'
+          - php: '8.3'
+            workerman: '^5.0'
+            protobuf: '^5.0'
+            guzzle: '^8.0'
+          - php: '8.4'
+            workerman: '^5.0'
+            protobuf: '^5.0'
+            guzzle: '^8.0'
+          - php: '8.4'
+            workerman: '^4.1'
+            protobuf: '^4.0'
+            guzzle: '^7.0'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:v2
+          extensions: zlib, json
+          coverage: none
+
+      - name: Pin dependency versions
+        run: |
+          composer require \
+            workerman/workerman:"${{ matrix.workerman }}" \
+            google/protobuf:"${{ matrix.protobuf }}" \
+            guzzlehttp/guzzle:"${{ matrix.guzzle }}" \
+            --no-update --no-interaction
+
+      - name: Install dependencies
+        run: composer update --prefer-dist --no-interaction --no-progress
+
+      - name: Run unit tests
+        run: vendor/bin/phpunit
+
+  signature-server:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['18', '20', '22', '24']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Check syntax
+        run: node --check bin/signature-server.js
+
+      - name: Start server and verify endpoints
+        run: |
+          node bin/signature-server.js &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID || true' EXIT
+          for i in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:3010/health > /dev/null; then
+              break
+            fi
+            sleep 0.5
+          done
+          curl --fail --silent http://127.0.0.1:3010/health | grep -qx ok
+          SIGNATURE=$(curl --fail --silent -X POST \
+            --data '0123456789abcdef0123456789abcdef' \
+            http://127.0.0.1:3010/signature)
+          test -n "$SIGNATURE"
