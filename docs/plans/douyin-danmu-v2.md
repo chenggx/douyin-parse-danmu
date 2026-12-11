@@ -1252,3 +1252,24 @@ v2.0 不做：
   - PHPUnit 只保留 `^10.5`
 - 同步更新 CI 矩阵（PHP 8.1–8.4）、README、CHANGELOG、`demo/composer.json`、`CLAUDE.md`。
 - 这意味着计划中 PHP 7.4/8.0 的支持目标被安全原因放弃。
+
+发布执行结果：
+
+- PR #9 已合并到 `main`（merge commit `89c7707`），合并前 CI 22/22 全部成功。
+- 框架 smoke test 手动触发后 9/9 成功：
+  - Laravel 8（PHP 8.1）、10（8.1）、11（8.2）、12（8.2）、13（8.3）
+  - ThinkPHP 6.1（8.1）、8.1（8.2）
+  - webman 1.5（8.1）、2.x（8.2）
+- `v2.0.0` tag 已创建并推送，指向 `f596734`。
+- 用 VCS repository 从 tag 全新安装验证：解析为 `v2.0.0`，`demo/`、`tests/`、`docs/` 未进入安装包；
+  用安装包内的签名服务和 `vendor/bin/douyin-danmu` 实测收到弹幕 JSON。
+- Packagist 提交需要用户本人的 Packagist 账号，尚未执行。
+
+Phase 6 偏差：
+
+1. 由于最低 PHP 升到 8.1，smoke 矩阵中 Laravel 8 和 ThinkPHP 6.1 改用 PHP 8.1 运行，
+   不再是计划里的 PHP 7.4/8.0。
+2. 新版 Composer 默认阻止带安全公告的旧框架版本。`framework-smoke.yml` 在兼容性测试中
+   显式设置 `policy.advisories.block=false`，仅用于验证旧框架集成，不代表推荐使用这些版本。
+3. `demo/` 根目录原有的 `runtime/.gitignore` 和 `CLAUDE.md` 未被 `.gitattributes` 排除，
+   会出现在 Composer 安装包中；不影响运行，暂未为改这一点移动已发布的 tag。
