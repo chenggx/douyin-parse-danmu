@@ -71,16 +71,6 @@ php start.php stop
 修改 `config/plugin/chenggx/douyin-danmu/app.php`，例如监听地址、签名服务地址、
 `allowed_hosts`、Cookie 等。完整配置说明见[根目录 README](../README.md#配置项)。
 
-## 旧代码
-
-`legacy/` 保留了改造前的 `ParseMsg.php`、`TestTest.php`、`SocketClient.php`、
-`Douyin/`、`GPBMetadata/` 和 `Kuaishou/`，仅作参考，不参与自动加载。
-
-## Docker
-
-`Dockerfile` 是 v1 的旧配置，依赖已移除的 `websdk/`，且构建上下文无法访问仓库根目录的包。
-v2.0 暂不维护 Docker 镜像。
-
 ## 联系与赞助
 
 ![联系方式](wechat.jpg)

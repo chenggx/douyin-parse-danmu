@@ -28,7 +28,6 @@ bin/douyin-danmu        通用 CLI
 bin/signature-server.js 签名服务（无 npm 依赖）
 bin/webmssdk.js         抖音签名代码（混淆，勿改）
 demo/                   原 webman 项目，作为可运行示例
-demo/legacy/            旧 ParseMsg/TestTest/Douyin 等，仅参考，不参与自动加载
 tests/Unit/             单元测试
 ```
 
@@ -110,7 +109,7 @@ protoc --php_out=build dy.proto
   - PHP 8.4 下 webman 1.5 的隐式 nullable 弃用会被转成 `ErrorException`
 - 32 位 PHP 下 protobuf 的 `uint64` 字段会丢失精度；本机若使用 32 位 PHP 需注意。
 - 不要在 `Core\*` 中调用任何框架 helper。
-- 包分发通过 `.gitattributes export-ignore` 排除 `demo/`、`tests/`、`docs/`、`phpunit.xml`。
+- 包分发通过 `.gitattributes export-ignore` 排除 `demo/`、`tests/`、`phpunit.xml`。
 
 ## 测试与 CI
 
@@ -119,4 +118,3 @@ protoc --php_out=build dy.proto
   + Guzzle 7/8 + protobuf 4/5 矩阵、Node 18–24 签名服务。
 - `.github/workflows/framework-smoke.yml`：手动触发或 `v*` tag，
   验证 Laravel 8/10/11/12/13、ThinkPHP 6.1/8.1、webman 1.5/2.x。
-- `.github/workflows/main.yml`：原抓取测试，手动触发，保留。
